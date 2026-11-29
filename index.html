@@ -322,7 +322,7 @@
   <div class="screen">
     <div class="titlebar">
       <p class="ascii-title">FOTRA</p>
-      <p class="sub"><span data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</span><span class="sep">·</span><span data-sl="JADRANJE" data-en="SAILING">JADRANJE</span><span class="sep">·</span><span data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</span><span class="sep">·</span><span data-sl="AI" data-en="AI">AI</span><span class="sep">·</span><span data-sl="VIDEO" data-en="VIDEO">VIDEO</span><span class="sep">·</span><span data-sl="FOTO" data-en="PHOTO">FOTO</span></p>
+      <p class="sub"><span data-sl="AI" data-en="AI">AI</span><span class="sep">·</span><span data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</span><span class="sep">·</span><span data-sl="JADRANJE" data-en="SAILING">JADRANJE</span><span class="sep">·</span><span data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</span><span class="sep">·</span><span data-sl="VIDEO" data-en="VIDEO">VIDEO</span><span class="sep">·</span><span data-sl="FOTO" data-en="PHOTO">FOTO</span></p>
       <div class="titlebar-controls">
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="sl">SI</button>
@@ -332,6 +332,10 @@
     </div>
 
     <nav class="menu">
+      <a class="item" href="https://ai.fotra.net">
+        <span class="sprite-wrap"><svg id="spr-ai" viewBox="0 0 12 12"></svg></span>
+        <span><span class="key" data-sl="[A]" data-en="[A]">[A]</span> <span data-sl="AI" data-en="AI">AI</span></span>
+      </a>
       <a class="item" href="https://norway.fotra.net">
         <span class="sprite-wrap"><svg id="spr-norway" viewBox="0 0 12 12"></svg></span>
         <span><span class="key" data-sl="[N]" data-en="[N]">[N]</span> <span data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</span></span>
@@ -349,10 +353,6 @@
           <svg viewBox="0 0 128 128" style="shape-rendering:auto;"><rect width="128" height="128" rx="24" fill="#0000aa"/><text x="64" y="90" font-size="82" text-anchor="middle">🪂</text></svg>
         </span>
         <span><span class="key" data-sl="[L]" data-en="[L]">[L]</span> <span data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</span></span>
-      </a>
-      <a class="item" href="https://ai.fotra.net">
-        <span class="sprite-wrap"><svg id="spr-ai" viewBox="0 0 12 12"></svg></span>
-        <span><span class="key" data-sl="[A]" data-en="[A]">[A]</span> <span data-sl="AI" data-en="AI">AI</span></span>
       </a>
       <a class="item" href="https://video.fotra.net">
         <span class="sprite-wrap"><svg id="spr-video" viewBox="0 0 12 12"></svg></span>
@@ -565,13 +565,13 @@
   var termInput = document.getElementById('termInput');
 
   var termHelp = {
-    sl: ['Ukazi: J=JADRANJE  L=PARAGLIDING  N=NORVEŠKA  A=AI  V=VIDEO  F=FOTO  G=IGRE', 'DIR = izpiši meni    CLS = počisti zaslon    HELP = ta pomoč'],
-    en: ['Commands: J=SAILING  L=PARAGLIDING  N=NORWAY  A=AI  V=VIDEO  F=PHOTO  G=GAMES', 'DIR = list menu    CLS = clear screen    HELP = this help']
+    sl: ['Ukazi: A=AI  J=JADRANJE  L=PARAGLIDING  N=NORVEŠKA  V=VIDEO  F=FOTO  G=IGRE', 'DIR = izpiši meni    CLS = počisti zaslon    HELP = ta pomoč'],
+    en: ['Commands: A=AI  J=SAILING  L=PARAGLIDING  N=NORWAY  V=VIDEO  F=PHOTO  G=GAMES', 'DIR = list menu    CLS = clear screen    HELP = this help']
   };
 
   var termDir = {
-    sl: [' N   NORVESKA    -> norway.fotra.net', ' J   JADRANJE    -> jadranje.fotra.net', ' L   PARAGLIDING -> paragliding.fotra.net', ' A   AI          -> ai.fotra.net', ' V   VIDEO       -> video.fotra.net', ' F   FOTO        -> instagram', ' I   IGRE        -> games.html'],
-    en: [' N   NORWAY      -> norway.fotra.net', ' S   SAILING     -> jadranje.fotra.net', ' L   PARAGLIDING -> paragliding.fotra.net', ' A   AI          -> ai.fotra.net', ' V   VIDEO       -> video.fotra.net', ' P   PHOTO       -> instagram', ' G   GAMES       -> games.html']
+    sl: [' A   AI          -> ai.fotra.net', ' N   NORVESKA    -> norway.fotra.net', ' J   JADRANJE    -> jadranje.fotra.net', ' L   PARAGLIDING -> paragliding.fotra.net', ' V   VIDEO       -> video.fotra.net', ' F   FOTO        -> instagram', ' I   IGRE        -> games.html'],
+    en: [' A   AI          -> ai.fotra.net', ' N   NORWAY      -> norway.fotra.net', ' S   SAILING     -> jadranje.fotra.net', ' L   PARAGLIDING -> paragliding.fotra.net', ' V   VIDEO       -> video.fotra.net', ' P   PHOTO       -> instagram', ' G   GAMES       -> games.html']
   };
 
   var termUnknown = {
