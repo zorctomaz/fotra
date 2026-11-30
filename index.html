@@ -79,6 +79,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 .foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{text-decoration:none}
 footer a:hover{color:var(--blue)}
+.grid .item:last-child:not(.feat){grid-column:1/-1}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.topnav{display:none}.lang-toggle{margin-left:auto}.grid{grid-template-columns:minmax(0,1fr)}.item.feat{grid-column:auto}.item .key{display:none}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
@@ -169,11 +170,6 @@ footer a:hover{color:var(--accent)}
           <span class="t"><b data-sl="Foto" data-en="Photo">Foto</b><span class="d" data-sl="Fotografije na Instagramu." data-en="Photos on Instagram.">Fotografije na Instagramu.</span></span>
           <kbd class="key" data-sl="F" data-en="P">F</kbd><span class="go">↗</span>
         </a>
-        <a class="item" href="games.html">
-          <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="10" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="19" cy="14" r="1"/></svg></span>
-          <span class="t"><b data-sl="Igre" data-en="Games">Igre</b><span class="d" data-sl="Kača in Sudoku." data-en="Snake and Sudoku.">Kača in Sudoku.</span></span>
-          <kbd class="key" data-sl="I" data-en="G">I</kbd><span class="go">→</span>
-        </a>
       </nav>
       <p class="hint" data-sl="Namig: pritisni črko na tipkovnici, da odpreš stran." data-en="Tip: press a letter on your keyboard to open a page.">Namig: pritisni črko na tipkovnici, da odpreš stran.</p>
     </div>
@@ -260,12 +256,11 @@ footer a:hover{color:var(--accent)}
     jadranje: 'https://jadranje.fotra.net',
     paragliding: 'https://paragliding.fotra.net',
     video: 'https://video.fotra.net',
-    foto: 'https://www.instagram.com/dart__ejder/',
-    games: 'games.html'
+    foto: 'https://www.instagram.com/dart__ejder/'
   };
   var keysByLang = {
-    sl: { A:'ai', N:'norway', J:'jadranje', L:'paragliding', V:'video', F:'foto', I:'games' },
-    en: { A:'ai', N:'norway', S:'jadranje', L:'paragliding', V:'video', P:'foto', G:'games' }
+    sl: { A:'ai', N:'norway', J:'jadranje', L:'paragliding', V:'video', F:'foto' },
+    en: { A:'ai', N:'norway', S:'jadranje', L:'paragliding', V:'video', P:'foto' }
   };
 
   document.addEventListener('keydown', function(e){
