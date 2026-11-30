@@ -106,6 +106,10 @@ footer{background:rgba(7,9,20,.8)}
 footer a:hover{color:var(--accent)}
 
 .logo .mark{width:30px;height:30px;border-radius:8px;box-shadow:0 0 18px rgba(139,92,246,.55)}
+.hero .lead a{color:rgba(238,240,255,.88);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.hero .lead a:hover,.hero .lead a:focus-visible{color:#fff;border-bottom-color:var(--accent);outline:none}
+.band.hero{padding-bottom:clamp(24px,3vw,40px)}
+#strani.band{padding-top:clamp(16px,2vw,28px)}
 </style>
 </head>
 <body>
@@ -128,7 +132,7 @@ footer a:hover{color:var(--accent)}
     <div class="wrap hero-in">
       <p class="kick" data-sl="Projekti in storitve" data-en="Projects and services">Projekti in storitve</p>
       <h1>FOTRA</h1>
-      <p class="lead"><span data-sl="AI" data-en="AI">AI</span><span class="sep">·</span><span data-sl="Norveška" data-en="Norway">Norveška</span><span class="sep">·</span><span data-sl="Jadranje" data-en="Sailing">Jadranje</span><span class="sep">·</span><span data-sl="Paragliding" data-en="Paragliding">Paragliding</span><span class="sep">·</span><span data-sl="Video" data-en="Video">Video</span><span class="sep">·</span><span data-sl="Foto" data-en="Photo">Foto</span></p>
+      <p class="lead"><a href="https://ai.fotra.net" data-sl="AI" data-en="AI">AI</a><span class="sep">·</span><a href="https://norway.fotra.net" data-sl="Norveška" data-en="Norway">Norveška</a><span class="sep">·</span><a href="https://jadranje.fotra.net" data-sl="Jadranje" data-en="Sailing">Jadranje</a><span class="sep">·</span><a href="https://paragliding.fotra.net" data-sl="Paragliding" data-en="Paragliding">Paragliding</a><span class="sep">·</span><a href="https://video.fotra.net" data-sl="Video" data-en="Video">Video</a><span class="sep">·</span><a href="https://www.instagram.com/dart__ejder/" data-sl="Foto" data-en="Photo">Foto</a></p>
     </div>
   </section>
 
@@ -230,6 +234,7 @@ footer a:hover{color:var(--accent)}
     };
     Object.keys(langLinkedOrigins).forEach(function(id){
       var origin = langLinkedOrigins[id];
+      document.querySelectorAll('.lead a[href^="' + origin + '"]').forEach(function(a){ a.href = origin + '?lang=' + lang; });
       var el = document.querySelector('a.item[href^="' + origin + '"]');
       if(el){
         var href = origin + '?lang=' + lang;
