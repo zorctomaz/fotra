@@ -25,161 +25,413 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
 <title>FOTRA</title>
-<meta name="description" content="FOTRA: AI rešitve za podjetja, arktična odprava na Norveškem, jadranje, paragliding vreme, video in foto.">
-<meta name="theme-color" content="#070914">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ecf8);--soft:light-dark(#4a5268,#a3abc2);--line:light-dark(#dfe4f2,#1f2640);--zone:light-dark(#eef2ff,#11172b);--card:light-dark(#ffffff,#0f1426);--blue:light-dark(#1240e0,#5b7cff);--hero:light-dark(#1240e0,#0e1a52);--accent:#ffe14d}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.zone{background:var(--zone)}
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.bar{display:flex;align-items:center;gap:24px;height:64px}
-.logo{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.logo i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;font-style:normal;font-size:15px}
-.topnav{display:flex;gap:22px;margin-left:auto}
-.topnav a{text-decoration:none;font-size:15px;color:var(--soft);font-weight:500}
-.topnav a:hover{color:var(--ink)}
-.lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang-btn{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--soft);padding:6px 11px;border-radius:999px;cursor:pointer}
-.lang-btn.active{background:var(--ink);color:var(--bg)}
-.hero{background:var(--hero);color:#fff}
-.kick{font-weight:600;color:var(--accent);margin-bottom:14px;font-size:16px}
-.hero h1{font-size:clamp(56px,11vw,132px);letter-spacing:-.04em;line-height:.95}
-.hero .lead{display:flex;flex-wrap:wrap;row-gap:4px;margin-top:22px;font-size:clamp(17px,1.8vw,21px);color:rgba(255,255,255,.88)}
-.hero .sep{color:rgba(255,255,255,.4);margin:0 .5em}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.item{position:relative;display:flex;flex-direction:column;gap:16px;padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
-.item:hover,.item:focus-visible,.item.keyed{border-color:var(--blue);box-shadow:0 10px 30px rgba(18,64,224,.12);transform:translateY(-2px);outline:none}
-.item .ic{width:44px;height:44px;border-radius:12px;background:var(--zone);color:var(--blue);display:grid;place-items:center}
-.item .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.item .t{display:flex;flex-direction:column;gap:6px}
-.item b{font:600 22px "Space Grotesk",sans-serif;letter-spacing:-.02em}
-.item .d{color:var(--soft);font-size:15px}
-.item .key{position:absolute;top:26px;right:26px;font:600 12px ui-monospace,Menlo,monospace;color:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px}
-.item .go{margin-top:auto;color:var(--blue);font-weight:600}
-.item.feat{grid-column:span 2;background:var(--hero);border-color:transparent;color:#fff}
-.item.feat .ic{background:rgba(255,255,255,.14);color:#fff}
-.item.feat .d{color:rgba(255,255,255,.86);font-size:17px;max-width:44ch}
-.item.feat b{font-size:30px}
-.item.feat .key{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}
-.item.feat .go{color:var(--accent)}
-.hint{margin-top:20px;font-size:14px;color:var(--soft)}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-.foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{text-decoration:none}
-footer a:hover{color:var(--blue)}
-.grid .item:last-child:not(.feat){grid-column:1/-1}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.topnav{display:none}.lang-toggle{margin-left:auto}.grid{grid-template-columns:minmax(0,1fr)}.item.feat{grid-column:auto}.item .key{display:none}body{font-size:16px}}
-@media (prefers-reduced-motion:reduce){*{transition:none !important}}
-/* ==== AI neon plast ==== */
-:root{color-scheme:dark;--bg:#070914;--ink:#eef0ff;--soft:#a2a9c8;--line:rgba(160,170,255,.14);--zone:rgba(14,18,44,.6);--card:rgba(255,255,255,.045);--blue:#8b9bff;--hero:transparent;--accent:#22d3ee;--grad:linear-gradient(120deg,#8b5cf6,#3b82f6 55%,#22d3ee);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-body{background:radial-gradient(1200px 700px at 85% -10%,rgba(139,92,246,.24),transparent 60%),radial-gradient(900px 600px at -10% 30%,rgba(34,211,238,.10),transparent 60%),#070914;background-attachment:fixed}
-#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.6}
-.top{background:rgba(7,9,20,.72)}
-.logo i{background:var(--grad);box-shadow:0 0 18px rgba(139,92,246,.55)}
-.lang-btn.active{background:#eef0ff;color:#070914}
-.kick{font:500 14px var(--mono);color:var(--accent)}
-.hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(99,102,241,.35))}
-.hero .lead{color:var(--soft)}
-.hero .sep{color:rgba(160,170,255,.35)}
-.item{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015));border-color:rgba(160,170,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.item:hover,.item:focus-visible,.item.keyed{border-color:rgba(139,92,246,.55);box-shadow:0 0 0 1px rgba(139,92,246,.25),0 18px 50px rgba(79,70,229,.3)}
-.item .ic{background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(34,211,238,.18));color:#c7d2fe;box-shadow:inset 0 0 0 1px rgba(160,170,255,.25)}
-.item .key{font-family:var(--mono);color:#c7d2fe;border-color:rgba(160,170,255,.3)}
-.item .go{color:var(--accent)}
-.item.feat{background:linear-gradient(140deg,rgba(139,92,246,.55),rgba(59,130,246,.45) 60%,rgba(34,211,238,.35));border-color:rgba(160,170,255,.45);box-shadow:0 0 50px rgba(99,102,241,.35)}
-.item.feat .ic{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
-.item.feat .go{color:#fff}
-.hint{font-family:var(--mono);font-size:13px}
-footer{background:rgba(7,9,20,.8)}
-footer a:hover{color:var(--accent)}
+  @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
-.logo .mark{width:30px;height:30px;border-radius:8px;box-shadow:0 0 18px rgba(139,92,246,.55)}
-.hero .lead a{color:rgba(238,240,255,.88);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
-.hero .lead a:hover,.hero .lead a:focus-visible{color:#fff;border-bottom-color:var(--accent);outline:none}
-.band.hero{padding-bottom:clamp(24px,3vw,40px)}
-#strani.band{padding-top:clamp(16px,2vw,28px)}
+  :root{
+    --dos-blue: #0000AA;
+    --dos-blue-dark: #000077;
+    --cyan: #55FFFF;
+    --cyan-dim: #00AAAA;
+    --white: #FFFFFF;
+    --yellow: #FFFF55;
+    --grey: #AAAAAA;
+    --black: #000000;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    overflow-x:hidden;
+    background: var(--dos-blue);
+    color: var(--white);
+    font-family: 'VT323', monospace;
+  }
+
+  body{
+    height:100svh;
+    width:100vw;
+    display:flex;
+    align-items:stretch;
+    justify-content:stretch;
+    padding:0;
+    position:relative;
+  }
+
+  /* CRT scanlines */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.18) 0px,
+      rgba(0,0,0,0.18) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    z-index: 5;
+  }
+
+  /* subtle vignette flicker */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.35) 100%);
+    z-index: 4;
+    animation: flicker 6s infinite steps(30);
+  }
+
+  @keyframes flicker{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.97; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    body::after{ animation:none; }
+  }
+
+  .screen{
+    width:100%;
+    height:100%;
+    max-width:none;
+    border: 6px double var(--cyan);
+    background: var(--dos-blue);
+    padding: clamp(1rem, 4vw, 1.8rem) clamp(1.2rem, 4vw, 2.2rem) clamp(1.4rem, 4vw, 2rem);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow-y:auto;
+  }
+
+  .screen[hidden]{
+    display:none;
+  }
+
+  .screen > *{
+    width:100%;
+    max-width: 640px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .titlebar{
+    text-align:center;
+    border-bottom: 2px solid var(--cyan-dim);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
+    position:relative;
+  }
+
+  .titlebar-controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top: 0.9rem;
+  }
+
+  .lang-toggle{
+    display:flex;
+  }
+
+  .lang-btn{
+    font-family:'VT323', monospace;
+    background: var(--dos-blue);
+    color: var(--cyan);
+    border: none;
+    padding: 0.2rem 0.6rem;
+    font-size: clamp(0.95rem, 3vw, 1.15rem);
+    cursor:pointer;
+    letter-spacing: 0.05em;
+  }
+
+  /* Only the language you can switch TO is shown — the current one stays
+     in the DOM (for the click handler / a11y) but hidden. */
+  .lang-btn.active{
+    display:none;
+  }
+
+  .ascii-title{
+    font-size: clamp(2.6rem, 11vw, 4.2rem);
+    line-height:1;
+    letter-spacing: 0.12em;
+    color: var(--yellow);
+    text-shadow: 0 0 6px rgba(255,255,85,0.5);
+    margin: 0 0 0.35rem;
+  }
+
+  .sub{
+    font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    margin:0;
+  }
+
+  .sub .sep{ color: var(--grey); margin: 0 0.4em; }
+
+  nav.menu{
+    display:flex;
+    flex-direction:column;
+    gap: 0.5rem;
+  }
+
+  a.item, button.item{
+    display:flex;
+    align-items:center;
+    gap: 0.9rem;
+    text-decoration:none;
+    color: var(--white);
+    padding: 0.55rem 0.7rem;
+    border: 2px solid transparent;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    letter-spacing: 0.04em;
+    background:none;
+    font-family:'VT323', monospace;
+    width:100%;
+    text-align:left;
+    cursor:pointer;
+  }
+
+  a.item .key,
+  button.item .key{
+    color: var(--yellow);
+    font-weight:normal;
+  }
+
+  a.item .sprite-wrap,
+  button.item .sprite-wrap{
+    width: clamp(30px, 8vw, 40px);
+    height: clamp(30px, 8vw, 40px);
+    flex-shrink:0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  a.item .sprite-wrap svg,
+  button.item .sprite-wrap svg{
+    width:100%;
+    height:100%;
+    display:block;
+    shape-rendering: crispEdges;
+  }
+
+  a.item:hover,
+  a.item:focus-visible,
+  a.item.keyed,
+  button.item:hover,
+  button.item:focus-visible,
+  button.item.keyed{
+    background: var(--cyan);
+    color: var(--black);
+    border-color: var(--white);
+    outline: none;
+  }
+
+  a.item:hover .key,
+  a.item:focus-visible .key,
+  a.item.keyed .key,
+  button.item:hover .key,
+  button.item:focus-visible .key,
+  button.item.keyed .key{
+    color: var(--dos-blue-dark);
+  }
+
+  .terminal{
+    margin-top: 1.3rem;
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--cyan-dim);
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: var(--grey);
+  }
+
+  .statusbar{
+    margin-top: 1.3rem;
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--cyan-dim);
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: var(--grey);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap: 0.4rem;
+  }
+
+  .prompt{
+    color: var(--white);
+    flex: none;
+  }
+
+  .foot-email{
+    display:block;
+    color: var(--grey);
+    text-decoration:none;
+    letter-spacing:.03em;
+    margin-bottom:.7rem;
+    transition: color .15s ease;
+  }
+  .foot-email:hover, .foot-email:focus-visible{ color: var(--yellow); }
+
+  .sub{ display:flex; flex-wrap:wrap; justify-content:center; row-gap:0.2rem; }
+  .sub a{ color:inherit; text-decoration:none; }
+  .sub a:hover, .sub a:focus-visible{ color: var(--yellow); outline:none; }
+  .lbl{ display:flex; flex-direction:column; gap:0.1rem; min-width:0; }
+  .desc{ font-size: clamp(0.95rem, 3vw, 1.1rem); color: var(--grey); letter-spacing:0.02em; }
+  a.item:hover .desc, a.item:focus-visible .desc, a.item.keyed .desc{ color: var(--dos-blue-dark); }
+  .hint{ margin:0; }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap bar">
-    <a class="logo" href="https://fotra.net/"><img class="mark" src="favicon.svg" alt="" width="30" height="30">FOTRA</a>
-    <nav class="topnav" aria-label="Meni">
-      <a href="#strani" data-sl="Strani" data-en="Pages">Strani</a>
-      <a href="mailto:info@fotra.net" data-sl="Kontakt" data-en="Contact">Kontakt</a>
+
+  <div class="screen">
+    <div class="titlebar">
+      <p class="ascii-title">FOTRA</p>
+      <p class="sub"><a href="https://ai.fotra.net" data-sl="AI" data-en="AI">AI</a><span class="sep">·</span><a href="https://norway.fotra.net" data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</a><span class="sep">·</span><a href="https://jadranje.fotra.net" data-sl="JADRANJE" data-en="SAILING">JADRANJE</a><span class="sep">·</span><a href="https://paragliding.fotra.net" data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</a><span class="sep">·</span><a href="https://video.fotra.net" data-sl="VIDEO" data-en="VIDEO">VIDEO</a><span class="sep">·</span><a href="https://www.instagram.com/dart__ejder/" data-sl="FOTO" data-en="PHOTO">FOTO</a></p>
+      <div class="titlebar-controls">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="sl">SI</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a class="item" href="https://ai.fotra.net">
+        <span class="sprite-wrap"><svg id="spr-ai" viewBox="0 0 12 12"></svg></span>
+        <span class="lbl"><span><span class="key" data-sl="[A]" data-en="[A]">[A]</span> <span data-sl="AI" data-en="AI">AI</span></span><span class="desc" data-sl="AI rešitev po meri podjetja." data-en="A custom AI solution for your business.">AI rešitev po meri podjetja.</span></span>
+      </a>
+      <a class="item" href="https://norway.fotra.net">
+        <span class="sprite-wrap"><svg id="spr-norway" viewBox="0 0 12 12"></svg></span>
+        <span class="lbl"><span><span class="key" data-sl="[N]" data-en="[N]">[N]</span> <span data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</span></span><span class="desc" data-sl="Arktična odprava s kombijem: severni sij, kiti, fjordi." data-en="Arctic expedition by van: northern lights, whales, fjords.">Arktična odprava s kombijem: severni sij, kiti, fjordi.</span></span>
+      </a>
+      <a class="item" href="https://jadranje.fotra.net">
+        <span class="sprite-wrap">
+          <!-- jadranje.fotra.net's own favicon artwork, not a pixel sprite -->
+          <svg viewBox="0 0 24 24" style="shape-rendering:auto;"><rect width="24" height="24" fill="#0000AA"/><path d="M12 3v10M12 4l5.5 8H12M4 17h16l-2.5 4h-11z" fill="none" stroke="#FFFF55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="lbl"><span><span class="key" data-sl="[J]" data-en="[S]">[J]</span> <span data-sl="JADRANJE" data-en="SAILING">JADRANJE</span></span><span class="desc" data-sl="Individualni tečaji, vzdrževanje plovil in skiperiranje." data-en="Individual courses, boat maintenance and skippering.">Individualni tečaji, vzdrževanje plovil in skiperiranje.</span></span>
+      </a>
+      <a class="item" href="https://paragliding.fotra.net">
+        <span class="sprite-wrap">
+          <!-- paragliding.fotra.net's own favicon artwork, not a pixel sprite -->
+          <svg viewBox="0 0 128 128" style="shape-rendering:auto;"><rect width="128" height="128" rx="24" fill="#0000aa"/><text x="64" y="90" font-size="82" text-anchor="middle">🪂</text></svg>
+        </span>
+        <span class="lbl"><span><span class="key" data-sl="[L]" data-en="[L]">[L]</span> <span data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</span></span><span class="desc" data-sl="Vreme za jadralno padalstvo: veter, termika, napoved." data-en="Paragliding weather: wind, thermals, forecast.">Vreme za jadralno padalstvo: veter, termika, napoved.</span></span>
+      </a>
+      <a class="item" href="https://video.fotra.net">
+        <span class="sprite-wrap"><svg id="spr-video" viewBox="0 0 12 12"></svg></span>
+        <span class="lbl"><span><span class="key" data-sl="[V]" data-en="[V]">[V]</span> <span data-sl="VIDEO" data-en="VIDEO">VIDEO</span></span><span class="desc" data-sl="Zadnji posnetki." data-en="Latest clips.">Zadnji posnetki.</span></span>
+      </a>
+      <a class="item" href="https://www.instagram.com/dart__ejder/">
+        <span class="sprite-wrap"><svg id="spr-camera" viewBox="0 0 12 12"></svg></span>
+        <span class="lbl"><span><span class="key" data-sl="[F]" data-en="[P]">[F]</span> <span data-sl="FOTO" data-en="PHOTO">FOTO</span></span><span class="desc" data-sl="Fotografije na Instagramu." data-en="Photos on Instagram.">Fotografije na Instagramu.</span></span>
+      </a>
     </nav>
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button type="button" class="lang-btn active" data-lang="sl">SI</button>
-      <button type="button" class="lang-btn" data-lang="en">EN</button>
-    </div>
-  </div>
-</header>
 
-<main>
-  <section class="band hero">
-    <div class="wrap hero-in">
-      <p class="kick" data-sl="Projekti in storitve" data-en="Projects and services">Projekti in storitve</p>
-      <h1>FOTRA</h1>
-      <p class="lead"><a href="https://ai.fotra.net" data-sl="AI" data-en="AI">AI</a><span class="sep">·</span><a href="https://norway.fotra.net" data-sl="Norveška" data-en="Norway">Norveška</a><span class="sep">·</span><a href="https://jadranje.fotra.net" data-sl="Jadranje" data-en="Sailing">Jadranje</a><span class="sep">·</span><a href="https://paragliding.fotra.net" data-sl="Paragliding" data-en="Paragliding">Paragliding</a><span class="sep">·</span><a href="https://video.fotra.net" data-sl="Video" data-en="Video">Video</a><span class="sep">·</span><a href="https://www.instagram.com/dart__ejder/" data-sl="Foto" data-en="Photo">Foto</a></p>
-    </div>
-  </section>
-
-  <section class="band" id="strani">
-    <div class="wrap">
-      <nav class="menu grid" aria-label="Strani">
-        <a class="item feat" href="https://ai.fotra.net">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M8 21h8M6 8h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/></svg></span>
-          <span class="t"><b data-sl="AI" data-en="AI">AI</b><span class="d" data-sl="AI rešitev po meri podjetja." data-en="A custom AI solution for your business.">AI rešitev po meri podjetja.</span></span>
-          <kbd class="key" data-sl="A" data-en="A">A</kbd><span class="go">→</span>
-        </a>
-        <a class="item" href="https://norway.fotra.net">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 6 3-4 5 9z"/><circle cx="17" cy="6" r="2"/></svg></span>
-          <span class="t"><b data-sl="Norveška" data-en="Norway">Norveška</b><span class="d" data-sl="Arktična odprava s kombijem: severni sij, kiti, fjordi." data-en="Arctic expedition by van: northern lights, whales, fjords.">Arktična odprava s kombijem: severni sij, kiti, fjordi.</span></span>
-          <kbd class="key" data-sl="N" data-en="N">N</kbd><span class="go">→</span>
-        </a>
-        <a class="item" href="https://jadranje.fotra.net">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v10M12 4l5.5 8H12M4 17h16l-2.5 4h-11z"/></svg></span>
-          <span class="t"><b data-sl="Jadranje" data-en="Sailing">Jadranje</b><span class="d" data-sl="Individualni tečaji, vzdrževanje plovil in skiperiranje." data-en="Individual courses, boat maintenance and skippering.">Individualni tečaji, vzdrževanje plovil in skiperiranje.</span></span>
-          <kbd class="key" data-sl="J" data-en="S">J</kbd><span class="go">→</span>
-        </a>
-        <a class="item" href="https://paragliding.fotra.net">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9c3-4 15-4 18 0"/><path d="M3 9l9 9 9-9M8 8l4 10 4-10"/></svg></span>
-          <span class="t"><b data-sl="Paragliding" data-en="Paragliding">Paragliding</b><span class="d" data-sl="Vreme za jadralno padalstvo: veter, termika, napoved." data-en="Paragliding weather: wind, thermals, forecast.">Vreme za jadralno padalstvo: veter, termika, napoved.</span></span>
-          <kbd class="key" data-sl="L" data-en="L">L</kbd><span class="go">→</span>
-        </a>
-        <a class="item" href="https://video.fotra.net">
-          <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>
-          <span class="t"><b data-sl="Video" data-en="Video">Video</b><span class="d" data-sl="Zadnji posnetki." data-en="Latest clips.">Zadnji posnetki.</span></span>
-          <kbd class="key" data-sl="V" data-en="V">V</kbd><span class="go">→</span>
-        </a>
-        <a class="item" href="https://www.instagram.com/dart__ejder/">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-          <span class="t"><b data-sl="Foto" data-en="Photo">Foto</b><span class="d" data-sl="Fotografije na Instagramu." data-en="Photos on Instagram.">Fotografije na Instagramu.</span></span>
-          <kbd class="key" data-sl="F" data-en="P">F</kbd><span class="go">↗</span>
-        </a>
-      </nav>
+    <div class="terminal">
+      <a class="foot-email" href="mailto:info@fotra.net">info@fotra.net</a>
       <p class="hint" data-sl="Namig: pritisni črko na tipkovnici, da odpreš stran." data-en="Tip: press a letter on your keyboard to open a page.">Namig: pritisni črko na tipkovnici, da odpreš stran.</p>
     </div>
-  </section>
-
-</main>
-
-<footer><div class="wrap foot"><span>© 2026 FOTRA · <a class="foot-email" href="mailto:info@fotra.net">info@fotra.net</a></span><a href="https://ai.fotra.net">ai.fotra.net</a></div></footer>
+  </div>
 
 <script>
+  function drawSprite(id, grid, palette){
+    var svg = document.getElementById(id);
+    if(!svg) return;
+    var frag = document.createDocumentFragment();
+    for(var y = 0; y < grid.length; y++){
+      var row = grid[y];
+      for(var x = 0; x < row.length; x++){
+        var ch = row[x];
+        if(ch !== '.'){
+          var rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+          rect.setAttribute('x', x);
+          rect.setAttribute('y', y);
+          rect.setAttribute('width', 1.02);
+          rect.setAttribute('height', 1.02);
+          rect.setAttribute('fill', palette[ch]);
+          frag.appendChild(rect);
+        }
+      }
+    }
+    svg.appendChild(frag);
+  }
+
+  var norwayFlagGrid = [
+    "RRRWBWRRRRRR",
+    "RRRWBWRRRRRR",
+    "RRRWBWRRRRRR",
+    "RRRWBWRRRRRR",
+    "RRRWBWRRRRRR",
+    "WWWWBWWWWWWW",
+    "BBBBBBBBBBBB",
+    "WWWWBWWWWWWW",
+    "RRRWBWRRRRRR",
+    "RRRWBWRRRRRR",
+    "RRRWBWRRRRRR",
+    "RRRWBWRRRRRR"
+  ];
+  var norwayFlagPalette = { R:"#BA0C2F", W:"#FFFFFF", B:"#00205B" };
+
+  var aiGrid = [
+    "............",
+    ".K........K.",
+    "KKCCCCCCCCKK",
+    "K.CWWWWWWC.K",
+    "K.CWKKKKWC.K",
+    "K.CWKYYKWC.K",
+    "K.CWKYYKWC.K",
+    "K.CWKKKKWC.K",
+    "K.CWWWWWWC.K",
+    "KKCCCCCCCCKK",
+    ".K........K.",
+    "............"
+  ];
+  var aiPalette = { K:"#000000", C:"#00AAAA", W:"#FFFFFF", Y:"#FFFF55" };
+
+  var videoGrid = [
+    "............",
+    ".KKKKKKKK...",
+    ".KWWWWWWK...",
+    ".KWCCCCWK.KK",
+    ".KWCCCCWKKRK",
+    ".KWWWWWWK.KK",
+    ".KKKKKKKK...",
+    "............",
+    "....RR......",
+    "....RR......",
+    "............",
+    "............"
+  ];
+  var videoPalette = { K:"#000000", W:"#FFFFFF", C:"#00AAAA", R:"#FF5555" };
+
+  var cameraGrid = [
+    "............",
+    "..KK....KK..",
+    ".KKKKKKKKKK.",
+    "KKKKKKKKKKKK",
+    "KKKWWWWWWKKK",
+    "KKWWCCCCWWKK",
+    "KKWWCCCCWWKK",
+    "KKKWWWWWWKKK",
+    "KKKKKKKKKKKK",
+    "............",
+    "..Y......Y..",
+    "............"
+  ];
+  var cameraPalette = { K:"#000000", W:"#FFFFFF", C:"#55FFFF", Y:"#FFFF55" };
+
+  drawSprite('spr-norway', norwayFlagGrid, norwayFlagPalette);
+  drawSprite('spr-ai', aiGrid, aiPalette);
+  drawSprite('spr-video', videoGrid, videoPalette);
+  drawSprite('spr-camera', cameraGrid, cameraPalette);
+
   // ----- Language toggle -----
   // A subpage (ai/norway/jadranje/video.fotra.net) that had its language
   // switched appends ?lang= to its link back here, so a returning visitor's
@@ -230,7 +482,7 @@ footer a:hover{color:var(--accent)}
     };
     Object.keys(langLinkedOrigins).forEach(function(id){
       var origin = langLinkedOrigins[id];
-      document.querySelectorAll('.lead a[href^="' + origin + '"]').forEach(function(a){ a.href = origin + '?lang=' + lang; });
+      document.querySelectorAll('.sub a[href^="' + origin + '"]').forEach(function(a){ a.href = origin + '?lang=' + lang; });
       var el = document.querySelector('a.item[href^="' + origin + '"]');
       if(el){
         var href = origin + '?lang=' + lang;
@@ -263,6 +515,7 @@ footer a:hover{color:var(--accent)}
     en: { A:'ai', N:'norway', S:'jadranje', L:'paragliding', V:'video', P:'foto' }
   };
 
+
   document.addEventListener('keydown', function(e){
     if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')){
       return;
@@ -292,12 +545,5 @@ footer a:hover{color:var(--accent)}
 
 </script>
 
-<script>
-(function(){var c=document.createElement('canvas');c.id='net';c.setAttribute('aria-hidden','true');document.body.insertBefore(c,document.body.firstChild);if(!c.getContext)return;var x=c.getContext('2d'),W,H,P=[],raf=0,D=Math.min(window.devicePixelRatio||1,2),RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);var n=Math.round(Math.min(55,W*H/26000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2})}
-function draw(){x.clearRect(0,0,W,H);var L=140;for(var i=0;i<P.length;i++){var a=P[i];for(var j=i+1;j<P.length;j++){var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<L*L){x.strokeStyle='rgba(129,140,248,'+((1-Math.sqrt(d)/L)*.3).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}x.fillStyle='rgba(165,180,252,.75)';for(var k=0;k<P.length;k++){x.beginPath();x.arc(P[k].x,P[k].y,1.5,0,6.283);x.fill()}}
-function tick(){for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}draw();raf=requestAnimationFrame(tick)}
-size();addEventListener('resize',function(){size();if(RM)draw()});if(RM){draw();return}raf=requestAnimationFrame(tick);document.addEventListener('visibilitychange',function(){cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(tick)})})();
-</script>
 </body>
 </html>
