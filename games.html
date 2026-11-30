@@ -17,6 +17,7 @@
   }
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="icon-games.svg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -655,6 +656,7 @@ a.item:hover,button.item:hover,a.item:focus-visible,button.item:focus-visible,a.
 .num-btn{font:600 18px "Space Grotesk",sans-serif !important;border:1px solid var(--line) !important;border-radius:10px;background:var(--zone) !important;color:var(--blue) !important}
 .num-btn:active{background:var(--blue) !important;color:#fff !important}
 .new-game-btn{font:600 15px Inter,sans-serif !important;letter-spacing:0 !important;border:0 !important;border-radius:10px;background:var(--accent) !important;color:#0b1020 !important;padding:12px 20px !important}
+html body .titlebar .ascii-title::before{background-image:url(icon-games.svg) !important}
 
 /* ==== FOTRA AI neon plast (temna tema, gradient, sij, steklo) ==== */
 :root{
@@ -710,6 +712,7 @@ input:not(.term-input),select,textarea{background:rgba(255,255,255,.04) !importa
 .links-list a{background:rgba(255,255,255,.04) !important;color:#c7d2fe !important}
 .verdict{background:color-mix(in srgb,currentColor 12%,transparent) !important}
 @media (prefers-reduced-motion:reduce){.card:hover,a.item:hover,button.item:hover,.btn-primary:hover{transform:none}}
+.titlebar .ascii-title::before{content:"" !important;background:url(favicon.svg) center/cover no-repeat !important;border-radius:8px}
 
 </style>
 <!-- /fotra-modern -->
