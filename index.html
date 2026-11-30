@@ -74,21 +74,11 @@ a{color:inherit}
 .item.feat .key{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}
 .item.feat .go{color:var(--accent)}
 .hint{margin-top:20px;font-size:14px;color:var(--soft)}
-.term-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start}
-.term-wrap h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
-.muted{color:var(--soft)}
-.terminal{background:#0b1020;color:#c9d2ee;border-radius:16px;padding:20px;font:14px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;box-shadow:0 20px 50px rgba(11,16,32,.18);cursor:text}
-.term-log{display:flex;flex-direction:column;gap:2px;max-height:11em;overflow-y:auto;margin-bottom:8px}
-.term-log div{white-space:pre-wrap;word-break:break-word}
-.term-line{display:flex;align-items:center;gap:8px}
-.prompt{color:var(--accent);flex:none}
-.term-input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:0;color:#fff;font:inherit;caret-color:var(--accent)}
-.term-input::placeholder{color:#7d87a6}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{text-decoration:none}
 footer a:hover{color:var(--blue)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.term-wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.topnav{display:none}.lang-toggle{margin-left:auto}.grid{grid-template-columns:minmax(0,1fr)}.item.feat{grid-column:auto}.item .key{display:none}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
@@ -99,7 +89,6 @@ footer a:hover{color:var(--blue)}
     <a class="logo" href="https://fotra.net/"><i>F</i>FOTRA</a>
     <nav class="topnav" aria-label="Meni">
       <a href="#strani" data-sl="Strani" data-en="Pages">Strani</a>
-      <a href="#ukaz" data-sl="Ukazna vrstica" data-en="Command line">Ukazna vrstica</a>
       <a href="mailto:info@fotra.net" data-sl="Kontakt" data-en="Contact">Kontakt</a>
     </nav>
     <div class="lang-toggle" role="group" aria-label="Language">
@@ -161,21 +150,6 @@ footer a:hover{color:var(--blue)}
     </div>
   </section>
 
-  <section class="band zone" id="ukaz">
-    <div class="wrap term-wrap">
-      <div>
-        <h2 data-sl="Ukazna vrstica" data-en="Command line">Ukazna vrstica</h2>
-        <p class="muted" data-sl="Za ljubitelje tipkovnice: vpiši HELP, DIR ali ime strani." data-en="For keyboard fans: type HELP, DIR or a page name.">Za ljubitelje tipkovnice: vpiši HELP, DIR ali ime strani.</p>
-      </div>
-      <div class="terminal" id="terminal">
-        <div class="term-log" id="termLog" aria-live="polite"></div>
-        <div class="term-line">
-          <label for="termInput" class="prompt">C:\FOTRA&gt;</label>
-          <input type="text" id="termInput" class="term-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command input" placeholder="vnesi ukaz (HELP)" data-sl-ph="vnesi ukaz (HELP)" data-en-ph="type a command (HELP)">
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer><div class="wrap foot"><span>© 2026 FOTRA · <a class="foot-email" href="mailto:info@fotra.net">info@fotra.net</a></span><a href="https://ai.fotra.net">ai.fotra.net</a></div></footer>
@@ -207,10 +181,6 @@ footer a:hover{color:var(--blue)}
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
 
-    var termInputEl = document.getElementById('termInput');
-    if(termInputEl){
-      termInputEl.placeholder = termInputEl.getAttribute(lang === 'en' ? 'data-en-ph' : 'data-sl-ph');
-    }
 
     try{ localStorage.setItem('fotraLang', lang); }catch(e){}
 
@@ -268,103 +238,6 @@ footer a:hover{color:var(--blue)}
     en: { A:'ai', N:'norway', S:'jadranje', L:'paragliding', V:'video', P:'foto', G:'games' }
   };
 
-  // ----- Terminal-style command input (C:\FOTRA>), CMD-like -----
-  var termLog = document.getElementById('termLog');
-  var termInput = document.getElementById('termInput');
-
-  var termHelp = {
-    sl: ['Ukazi: A=AI  J=JADRANJE  L=PARAGLIDING  N=NORVEŠKA  V=VIDEO  F=FOTO  G=IGRE', 'DIR = izpiši meni    CLS = počisti zaslon    HELP = ta pomoč'],
-    en: ['Commands: A=AI  J=SAILING  L=PARAGLIDING  N=NORWAY  V=VIDEO  F=PHOTO  G=GAMES', 'DIR = list menu    CLS = clear screen    HELP = this help']
-  };
-
-  var termDir = {
-    sl: [' A   AI          -> ai.fotra.net', ' N   NORVESKA    -> norway.fotra.net', ' J   JADRANJE    -> jadranje.fotra.net', ' L   PARAGLIDING -> paragliding.fotra.net', ' V   VIDEO       -> video.fotra.net', ' F   FOTO        -> instagram', ' I   IGRE        -> games.html'],
-    en: [' A   AI          -> ai.fotra.net', ' N   NORWAY      -> norway.fotra.net', ' S   SAILING     -> jadranje.fotra.net', ' L   PARAGLIDING -> paragliding.fotra.net', ' V   VIDEO       -> video.fotra.net', ' P   PHOTO       -> instagram', ' G   GAMES       -> games.html']
-  };
-
-  var termUnknown = {
-    sl: function(c){ return ["'" + c + "' ni prepoznan kot notranji ali zunanji ukaz,", 'izvedljiv program ali paketna datoteka.']; },
-    en: function(c){ return ["'" + c + "' is not recognized as an internal or external command,", 'operable program or batch file.']; }
-  };
-
-  // Language-independent: any synonym in either language, or either
-  // language's single-letter hint, routes to the same canonical target.
-  var termAliases = {
-    A:'ai', AI:'ai',
-    N:'norway', NORVESKA:'norway', NORWAY:'norway',
-    J:'jadranje', S:'jadranje', JADRANJE:'jadranje', SAIL:'jadranje', SAILING:'jadranje',
-    L:'paragliding', PARAGLIDING:'paragliding',
-    V:'video', VIDEO:'video',
-    F:'foto', P:'foto', FOTO:'foto', PHOTO:'foto',
-    I:'games', G:'games', GAMES:'games', IGRE:'games', IGRA:'games', GAME:'games',
-    X:'games', SNAKE:'games', KACA:'games', SUDOKU:'games'
-  };
-
-  function termPrint(lines){
-    lines.forEach(function(line){
-      var row = document.createElement('div');
-      row.textContent = line;
-      termLog.appendChild(row);
-    });
-    termLog.scrollTop = termLog.scrollHeight;
-  }
-
-  function termRunCommand(raw){
-    var cmd = raw.trim();
-    if(!cmd) return;
-    termPrint(['C:\\FOTRA>' + cmd]);
-
-    var norm = cmd.toUpperCase().replace(/Š/g,'S').replace(/Č/g,'C').replace(/Ž/g,'Z');
-
-    var routeId = termAliases[norm];
-    if(routeId && targets[routeId]){
-      termPrint([currentLang === 'sl' ? 'Odpiram ...' : 'Opening ...']);
-      window.setTimeout(function(){ window.location.href = targets[routeId]; }, 200);
-      return;
-    }
-
-    if(norm === 'HELP' || norm === '?' || norm === 'POMOC'){
-      termPrint(termHelp[currentLang]);
-      return;
-    }
-
-    if(norm === 'DIR' || norm === 'LS'){
-      termPrint(termDir[currentLang]);
-      return;
-    }
-
-    if(norm === 'CLS' || norm === 'CLEAR'){
-      termLog.innerHTML = '';
-      return;
-    }
-
-    if(norm === 'VER'){
-      termPrint(['FOTRA.EXE [Version 1.0]']);
-      return;
-    }
-
-    if(norm.indexOf('ECHO ') === 0){
-      termPrint([cmd.slice(5)]);
-      return;
-    }
-
-    termPrint(termUnknown[currentLang](cmd));
-  }
-
-  termInput.addEventListener('keydown', function(e){
-    if(e.key === 'Enter'){
-      e.preventDefault();
-      termRunCommand(termInput.value);
-      termInput.value = '';
-    }
-  });
-
-  document.getElementById('terminal').addEventListener('click', function(){
-    termInput.focus();
-  });
-
-  termPrint([currentLang === 'sl' ? 'Vtipkaj HELP za seznam ukazov.' : 'Type HELP for a list of commands.']);
-
   document.addEventListener('keydown', function(e){
     if(e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')){
       return;
@@ -389,7 +262,7 @@ footer a:hover{color:var(--blue)}
   });
 
   // Apply the language restored from localStorage (or the sl default)
-  // now that every element it touches (shortcuts, termInput) exists.
+  // now that every element it touches (shortcuts) exists.
   setLang(currentLang);
 
 </script>
