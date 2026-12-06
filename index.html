@@ -291,7 +291,7 @@
   <div class="screen">
     <div class="titlebar">
       <p class="ascii-title">FOTRA</p>
-      <p class="sub"><a href="https://ai.fotra.net" data-sl="AI" data-en="AI">AI</a><span class="sep">·</span><a href="https://norway.fotra.net" data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</a><span class="sep">·</span><a href="https://jadranje.fotra.net" data-sl="JADRANJE" data-en="SAILING">JADRANJE</a><span class="sep">·</span><a href="https://paragliding.fotra.net" data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</a><span class="sep">·</span><a href="https://video.fotra.net" data-sl="VIDEO" data-en="VIDEO">VIDEO</a><span class="sep">·</span><a href="https://www.instagram.com/dart__ejder/" data-sl="FOTO" data-en="PHOTO">FOTO</a></p>
+      <p class="sub"><a href="https://ai.fotra.net" data-sl="AI" data-en="AI">AI</a><span class="sep">·</span><a href="https://norway.fotra.net" data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</a><span class="sep">·</span><a href="https://jadranje.fotra.net" data-sl="JADRANJE" data-en="SAILING">JADRANJE</a><span class="sep">·</span><a href="https://paragliding.fotra.net" data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</a><span class="sep">·</span><a href="https://foodforest.fotra.net" data-sl="SADOVNJAK" data-en="ORCHARD">SADOVNJAK</a><span class="sep">·</span><a href="https://video.fotra.net" data-sl="VIDEO" data-en="VIDEO">VIDEO</a><span class="sep">·</span><a href="https://www.instagram.com/dart__ejder/" data-sl="FOTO" data-en="PHOTO">FOTO</a></p>
       <div class="titlebar-controls">
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="sl">SI</button>
@@ -322,6 +322,12 @@
           <svg viewBox="0 0 128 128" style="shape-rendering:auto;"><rect width="128" height="128" rx="24" fill="#0000aa"/><text x="64" y="90" font-size="82" text-anchor="middle">🪂</text></svg>
         </span>
         <span class="lbl"><span><span class="key" data-sl="[L]" data-en="[L]">[L]</span> <span data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</span></span><span class="desc" data-sl="Vreme za jadralno padalstvo: veter, termika, napoved." data-en="Paragliding weather: wind, thermals, forecast.">Vreme za jadralno padalstvo: veter, termika, napoved.</span></span>
+      </a>
+      <a class="item" href="https://foodforest.fotra.net">
+        <span class="sprite-wrap">
+          <svg viewBox="0 0 24 24" style="shape-rendering:auto;"><rect width="24" height="24" fill="#0000AA"/><circle cx="12" cy="9" r="6" fill="#55FF55"/><circle cx="9.5" cy="8" r="1.2" fill="#FF5555"/><circle cx="14" cy="10.5" r="1.2" fill="#FF5555"/><rect x="11" y="14" width="2" height="6" fill="#AA5500"/><rect x="5" y="20" width="14" height="1.5" fill="#55FFFF"/></svg>
+        </span>
+        <span class="lbl"><span><span class="key" data-sl="[G]" data-en="[O]">[G]</span> <span data-sl="GOZDNI SADOVNJAK" data-en="FOREST ORCHARD">GOZDNI SADOVNJAK</span></span><span class="desc" data-sl="3D zasnova sadovnjaka iz številke parcele." data-en="3D forest orchard design from a parcel number.">3D zasnova sadovnjaka iz številke parcele.</span></span>
       </a>
       <a class="item" href="https://video.fotra.net">
         <span class="sprite-wrap"><svg id="spr-video" viewBox="0 0 12 12"></svg></span>
@@ -476,7 +482,8 @@
       norway: 'https://norway.fotra.net',
       ai: 'https://ai.fotra.net',
       jadranje: 'https://jadranje.fotra.net',
-      video: 'https://video.fotra.net',
+      foodforest: 'https://foodforest.fotra.net',
+    video: 'https://video.fotra.net',
       paragliding: 'https://paragliding.fotra.net'
     };
     Object.keys(langLinkedOrigins).forEach(function(id){
@@ -510,8 +517,8 @@
     foto: 'https://www.instagram.com/dart__ejder/'
   };
   var keysByLang = {
-    sl: { A:'ai', N:'norway', J:'jadranje', L:'paragliding', V:'video', F:'foto' },
-    en: { A:'ai', N:'norway', S:'jadranje', L:'paragliding', V:'video', P:'foto' }
+    sl: { A:'ai', N:'norway', J:'jadranje', L:'paragliding', G:'foodforest', V:'video', F:'foto' },
+    en: { A:'ai', N:'norway', S:'jadranje', L:'paragliding', O:'foodforest', V:'video', P:'foto' }
   };
 
 
