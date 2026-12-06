@@ -284,6 +284,31 @@
   .desc{ font-size: clamp(0.95rem, 3vw, 1.1rem); color: var(--grey); letter-spacing:0.02em; }
   a.item:hover .desc, a.item:focus-visible .desc, a.item.keyed .desc{ color: var(--dos-blue-dark); }
   .hint{ margin:0; }
+
+  /* ----- Brain: every page is a neuron around FOTRA ----- */
+  .brain-desc{ margin:.45rem 0 0; color:var(--white); font-size:clamp(1rem,3vw,1.2rem); letter-spacing:.02em; }
+  .screen > nav.brain{ max-width:1000px; }
+  nav.brain{ position:relative; height:clamp(360px,56svh,620px); touch-action:none; user-select:none; -webkit-user-select:none; }
+  .synapses{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .synapses line{ stroke:var(--cyan-dim); stroke-width:1.5; transition:stroke .15s; }
+  .synapses line.hot{ stroke:var(--cyan); stroke-width:2.5; }
+  .synapses rect{ fill:var(--yellow); }
+  .neuron{ position:absolute; left:0; top:0; will-change:transform; }
+  .neuron.core{ background:var(--yellow); color:var(--black); border:2px solid var(--white); padding:.15rem .7rem; font-size:clamp(1.4rem,4.5vw,1.9rem); letter-spacing:.12em; pointer-events:none; }
+  nav.brain a.item.neuron{ width:auto; padding:.25rem .55rem .25rem .3rem; gap:.5rem; font-size:clamp(1.05rem,3.4vw,1.35rem); background:var(--dos-blue-dark); border:2px solid var(--cyan); white-space:nowrap; transition:opacity .15s, background .15s; touch-action:none; }
+  nav.brain a.item.neuron .sprite-wrap{ width:clamp(22px,5.5vw,30px); height:clamp(22px,5.5vw,30px); }
+  nav.brain a.item.neuron .desc{ display:none; }
+  nav.brain a.item.neuron.hot{ background:var(--cyan); color:var(--black); border-color:var(--white); }
+  nav.brain a.item.neuron.hot .key{ color:var(--dos-blue-dark); }
+  nav.brain a.item.neuron.dim{ opacity:.35; }
+  .brain-info{ display:grid; grid-template-columns:1fr auto; gap:.15rem 1rem; align-items:center; min-height:4.4rem; padding:.5rem .2rem 0; border-top:2px solid var(--cyan-dim); margin-top:.6rem; }
+  .bi-title{ color:var(--yellow); font-size:clamp(1.3rem,4vw,1.6rem); line-height:1; }
+  .bi-desc{ grid-column:1; color:var(--white); font-size:clamp(1rem,3vw,1.2rem); }
+  .bi-go{ grid-row:1/3; grid-column:2; background:var(--cyan); color:var(--black); text-decoration:none; font-size:1.35rem; padding:.15rem .7rem; white-space:nowrap; }
+  .bi-go:hover, .bi-go:focus-visible{ background:var(--yellow); outline:none; }
+  .bi-go[hidden]{ display:none; }
+  .screen > .brain-info{ max-width:1000px; }
+  @media (max-width:600px){ .brain-info{ grid-template-columns:1fr; } .bi-go{ grid-row:auto; grid-column:1; justify-self:start; margin-top:.2rem; } nav.brain{ height:clamp(380px,60svh,560px); } }
 </style>
 </head>
 <body>
@@ -292,6 +317,7 @@
     <div class="titlebar">
       <p class="ascii-title">FOTRA</p>
       <p class="sub"><a href="https://ai.fotra.net" data-sl="AI" data-en="AI">AI</a><span class="sep">·</span><a href="https://norway.fotra.net" data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</a><span class="sep">·</span><a href="https://jadranje.fotra.net" data-sl="JADRANJE" data-en="SAILING">JADRANJE</a><span class="sep">·</span><a href="https://paragliding.fotra.net" data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</a><span class="sep">·</span><a href="https://foodforest.fotra.net" data-sl="SADOVNJAK" data-en="ORCHARD">SADOVNJAK</a><span class="sep">·</span><a href="https://video.fotra.net" data-sl="VIDEO" data-en="VIDEO">VIDEO</a><span class="sep">·</span><a href="https://www.instagram.com/dart__ejder/" data-sl="FOTO" data-en="PHOTO">FOTO</a></p>
+      <p class="brain-desc" data-sl="Vsak nevron je podstran. Dotakni se ga, povleci ali pritisni črko." data-en="Every neuron is a page. Tap it, drag it or press a letter.">Vsak nevron je podstran. Dotakni se ga, povleci ali pritisni črko.</p>
       <div class="titlebar-controls">
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="sl">SI</button>
@@ -300,48 +326,56 @@
       </div>
     </div>
 
-    <nav class="menu">
-      <a class="item" href="https://ai.fotra.net">
+    <nav class="brain" id="brain" aria-label="Podstrani">
+      <svg class="synapses" id="synapses" aria-hidden="true"><g id="syn-links"></g><g id="syn-pulses"></g></svg>
+      <div class="neuron core" id="core" aria-hidden="true">FOTRA</div>
+      <a class="item neuron" href="https://ai.fotra.net">
         <span class="sprite-wrap"><svg id="spr-ai" viewBox="0 0 12 12"></svg></span>
         <span class="lbl"><span><span class="key" data-sl="[A]" data-en="[A]">[A]</span> <span data-sl="AI" data-en="AI">AI</span></span><span class="desc" data-sl="AI rešitev po meri podjetja." data-en="A custom AI solution for your business.">AI rešitev po meri podjetja.</span></span>
       </a>
-      <a class="item" href="https://norway.fotra.net">
+      <a class="item neuron" href="https://norway.fotra.net">
         <span class="sprite-wrap"><svg id="spr-norway" viewBox="0 0 12 12"></svg></span>
         <span class="lbl"><span><span class="key" data-sl="[N]" data-en="[N]">[N]</span> <span data-sl="NORVEŠKA" data-en="NORWAY">NORVEŠKA</span></span><span class="desc" data-sl="Arktična odprava s kombijem: severni sij, kiti, fjordi." data-en="Arctic expedition by van: northern lights, whales, fjords.">Arktična odprava s kombijem: severni sij, kiti, fjordi.</span></span>
       </a>
-      <a class="item" href="https://jadranje.fotra.net">
+      <a class="item neuron" href="https://jadranje.fotra.net">
         <span class="sprite-wrap">
           <!-- jadranje.fotra.net's own favicon artwork, not a pixel sprite -->
           <svg viewBox="0 0 24 24" style="shape-rendering:auto;"><rect width="24" height="24" fill="#0000AA"/><path d="M12 3v10M12 4l5.5 8H12M4 17h16l-2.5 4h-11z" fill="none" stroke="#FFFF55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
         <span class="lbl"><span><span class="key" data-sl="[J]" data-en="[S]">[J]</span> <span data-sl="JADRANJE" data-en="SAILING">JADRANJE</span></span><span class="desc" data-sl="Individualni tečaji, vzdrževanje plovil in skiperiranje." data-en="Individual courses, boat maintenance and skippering.">Individualni tečaji, vzdrževanje plovil in skiperiranje.</span></span>
       </a>
-      <a class="item" href="https://paragliding.fotra.net">
+      <a class="item neuron" href="https://paragliding.fotra.net">
         <span class="sprite-wrap">
           <!-- paragliding.fotra.net's own favicon artwork, not a pixel sprite -->
           <svg viewBox="0 0 128 128" style="shape-rendering:auto;"><rect width="128" height="128" rx="24" fill="#0000aa"/><text x="64" y="90" font-size="82" text-anchor="middle">🪂</text></svg>
         </span>
         <span class="lbl"><span><span class="key" data-sl="[L]" data-en="[L]">[L]</span> <span data-sl="PARAGLIDING" data-en="PARAGLIDING">PARAGLIDING</span></span><span class="desc" data-sl="Vreme za jadralno padalstvo: veter, termika, napoved." data-en="Paragliding weather: wind, thermals, forecast.">Vreme za jadralno padalstvo: veter, termika, napoved.</span></span>
       </a>
-      <a class="item" href="https://foodforest.fotra.net">
+      <a class="item neuron" href="https://foodforest.fotra.net">
         <span class="sprite-wrap">
           <svg viewBox="0 0 24 24" style="shape-rendering:auto;"><rect width="24" height="24" fill="#0000AA"/><circle cx="12" cy="9" r="6" fill="#55FF55"/><circle cx="9.5" cy="8" r="1.2" fill="#FF5555"/><circle cx="14" cy="10.5" r="1.2" fill="#FF5555"/><rect x="11" y="14" width="2" height="6" fill="#AA5500"/><rect x="5" y="20" width="14" height="1.5" fill="#55FFFF"/></svg>
         </span>
         <span class="lbl"><span><span class="key" data-sl="[G]" data-en="[O]">[G]</span> <span data-sl="GOZDNI SADOVNJAK" data-en="FOREST ORCHARD">GOZDNI SADOVNJAK</span></span><span class="desc" data-sl="3D zasnova sadovnjaka iz številke parcele." data-en="3D forest orchard design from a parcel number.">3D zasnova sadovnjaka iz številke parcele.</span></span>
       </a>
-      <a class="item" href="https://video.fotra.net">
+      <a class="item neuron" href="https://video.fotra.net">
         <span class="sprite-wrap"><svg id="spr-video" viewBox="0 0 12 12"></svg></span>
         <span class="lbl"><span><span class="key" data-sl="[V]" data-en="[V]">[V]</span> <span data-sl="VIDEO" data-en="VIDEO">VIDEO</span></span><span class="desc" data-sl="Zadnji posnetki." data-en="Latest clips.">Zadnji posnetki.</span></span>
       </a>
-      <a class="item" href="https://www.instagram.com/dart__ejder/">
+      <a class="item neuron" href="https://www.instagram.com/dart__ejder/">
         <span class="sprite-wrap"><svg id="spr-camera" viewBox="0 0 12 12"></svg></span>
         <span class="lbl"><span><span class="key" data-sl="[F]" data-en="[P]">[F]</span> <span data-sl="FOTO" data-en="PHOTO">FOTO</span></span><span class="desc" data-sl="Fotografije na Instagramu." data-en="Photos on Instagram.">Fotografije na Instagramu.</span></span>
       </a>
     </nav>
 
+    <div class="brain-info" aria-live="polite">
+      <div class="bi-title" id="bi-title">FOTRA</div>
+      <div class="bi-desc" id="bi-desc"></div>
+      <a class="bi-go" id="bi-go" href="#" hidden data-sl="ODPRI >" data-en="OPEN >">ODPRI &gt;</a>
+    </div>
+
     <div class="terminal">
       <a class="foot-email" href="mailto:info@fotra.net">info@fotra.net</a>
-      <p class="hint" data-sl="Namig: pritisni črko na tipkovnici, da odpreš stran." data-en="Tip: press a letter on your keyboard to open a page.">Namig: pritisni črko na tipkovnici, da odpreš stran.</p>
+
     </div>
   </div>
 
@@ -483,7 +517,7 @@
       ai: 'https://ai.fotra.net',
       jadranje: 'https://jadranje.fotra.net',
       foodforest: 'https://foodforest.fotra.net',
-    video: 'https://video.fotra.net',
+      video: 'https://video.fotra.net',
       paragliding: 'https://paragliding.fotra.net'
     };
     Object.keys(langLinkedOrigins).forEach(function(id){
@@ -513,6 +547,7 @@
     norway: 'https://norway.fotra.net',
     jadranje: 'https://jadranje.fotra.net',
     paragliding: 'https://paragliding.fotra.net',
+    foodforest: 'https://foodforest.fotra.net',
     video: 'https://video.fotra.net',
     foto: 'https://www.instagram.com/dart__ejder/'
   };
@@ -537,6 +572,7 @@
     if(!link) return;
 
     e.preventDefault();
+    if(window.brain){ brain.refresh(); }
     link.classList.add('keyed');
     link.focus({ preventScroll: true });
 
@@ -547,7 +583,132 @@
 
   // Apply the language restored from localStorage (or the sl default)
   // now that every element it touches (shortcuts) exists.
+  // ----- Brain: neurons around FOTRA, synapses, impulses -----
+  var brain = (function(){
+    var box = document.getElementById('brain');
+    var svg = document.getElementById('synapses');
+    var gL = document.getElementById('syn-links'), gP = document.getElementById('syn-pulses');
+    var core = document.getElementById('core');
+    var ns = 'http://www.w3.org/2000/svg';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hoverable = window.matchMedia('(hover: hover)').matches;
+    var ids = { 'ai.fotra.net':'ai', 'foodforest.fotra.net':'food', 'norway.fotra.net':'nor', 'jadranje.fotra.net':'sail', 'paragliding.fotra.net':'para', 'video.fotra.net':'video', 'www.instagram.com':'foto' };
+    var order = ['ai','food','nor','sail','para','video','foto'];
+    var nodes = { fotra: { el: core, x:0, y:0, vx:0, vy:0, w:0, h:0, core:true } };
+    Array.prototype.forEach.call(box.querySelectorAll('a.neuron'), function(a){
+      var id = ids[new URL(a.getAttribute('href')).host];
+      nodes[id] = { id:id, el:a, x:0, y:0, vx:0, vy:0, w:0, h:0 };
+    });
+    var pairs = [['fotra','ai'],['fotra','food'],['fotra','nor'],['fotra','sail'],['fotra','para'],['fotra','video'],['fotra','foto'],
+                 ['ai','food'],['sail','nor'],['sail','foto'],['sail','video'],['para','video'],['nor','video'],['foto','nor']];
+    var links = pairs.map(function(p){ var l = document.createElementNS(ns,'line'); gL.appendChild(l); return { a:nodes[p[0]], b:nodes[p[1]], el:l }; });
+    var W = 0, H = 0, sel = null, drag = null;
+    function measure(){
+      W = box.clientWidth; H = box.clientHeight;
+      Object.keys(nodes).forEach(function(k){ var n = nodes[k]; n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; });
+      var portrait = H > W * 1.05;
+      order.forEach(function(id, i){
+        var n = nodes[id]; if(!n) return;
+        var a = Math.PI + i * 2 * Math.PI / order.length;
+        var rx = portrait ? 0.78 : 0.66, ry = portrait ? 0.86 : 0.82;
+        n.tx = Math.cos(a) * rx * (W/2 - n.w/2 - 6);
+        n.ty = Math.sin(a) * ry * (H/2 - n.h/2 - 6);
+      });
+      nodes.fotra.tx = 0; nodes.fotra.ty = 0;
+    }
+    function step(){
+      var t = performance.now() / 1000, list = Object.keys(nodes).map(function(k){ return nodes[k]; });
+      list.forEach(function(n){
+        if(n === drag) return;
+        n.vx += (n.tx - n.x) * 0.03; n.vy += (n.ty - n.y) * 0.03;
+        if(!reduce){ n.vx += Math.sin(t*0.8 + n.tx*0.05) * 0.1; n.vy += Math.cos(t*0.7 + n.ty*0.05) * 0.1; }
+      });
+      for(var i = 0; i < list.length; i++) for(var j = i+1; j < list.length; j++){
+        var a = list[i], b = list[j];
+        var ox = (a.w + b.w)/2 + 8 - Math.abs(b.x - a.x), oy = (a.h + b.h)/2 + 6 - Math.abs(b.y - a.y);
+        if(ox > 0 && oy > 0){
+          if(ox < oy){ var sx = Math.sign(b.x - a.x) || 1; a.vx -= sx*ox*0.1; b.vx += sx*ox*0.1; }
+          else { var sy = Math.sign(b.y - a.y) || 1; a.vy -= sy*oy*0.1; b.vy += sy*oy*0.1; }
+        }
+      }
+      list.forEach(function(n){
+        if(n === drag) return;
+        n.vx *= 0.78; n.vy *= 0.78; n.x += n.vx; n.y += n.vy;
+        var mx = W/2 - n.w/2 - 4, my = H/2 - n.h/2 - 4;
+        n.x = Math.max(-mx, Math.min(mx, n.x)); n.y = Math.max(-my, Math.min(my, n.y));
+      });
+    }
+    function draw(){
+      Object.keys(nodes).forEach(function(k){ var n = nodes[k]; n.el.style.transform = 'translate(' + (W/2 + n.x - n.w/2) + 'px,' + (H/2 + n.y - n.h/2) + 'px)'; });
+      links.forEach(function(l){ l.el.setAttribute('x1', W/2 + l.a.x); l.el.setAttribute('y1', H/2 + l.a.y); l.el.setAttribute('x2', W/2 + l.b.x); l.el.setAttribute('y2', H/2 + l.b.y); });
+    }
+    var pulses = [], last = 0;
+    function spawn(){
+      var from = sel || nodes.fotra;
+      var ls = links.filter(function(l){ return l.a === from || l.b === from; });
+      if(Math.random() < 0.35) ls = links;
+      var l = ls[Math.floor(Math.random() * ls.length)]; if(!l) return;
+      var r = document.createElementNS(ns,'rect'); r.setAttribute('width',6); r.setAttribute('height',6); gP.appendChild(r);
+      pulses.push({ l:l, r:r, t:0, rev: l.b === from });
+    }
+    function loop(now){
+      requestAnimationFrame(loop);
+      step(); draw();
+      if(reduce) return;
+      if(now - last > 450){ last = now; spawn(); }
+      for(var i = pulses.length - 1; i >= 0; i--){
+        var p = pulses[i]; p.t += 0.022;
+        var a = p.rev ? p.l.b : p.l.a, b = p.rev ? p.l.a : p.l.b;
+        p.r.setAttribute('x', W/2 + a.x + (b.x - a.x)*p.t - 3); p.r.setAttribute('y', H/2 + a.y + (b.y - a.y)*p.t - 3);
+        if(p.t >= 1){ p.r.remove(); pulses.splice(i,1); }
+      }
+    }
+    var biT = document.getElementById('bi-title'), biD = document.getElementById('bi-desc'), biGo = document.getElementById('bi-go');
+    function neighbours(n){ var s = {}; links.forEach(function(l){ if(l.a === n) s[l.b.id] = 1; if(l.b === n) s[l.a.id] = 1; }); return s; }
+    function select(n){
+      sel = n; var nb = n ? neighbours(n) : {};
+      order.forEach(function(id){ var m = nodes[id]; if(!m) return; m.el.classList.toggle('hot', m === n); m.el.classList.toggle('dim', !!n && m !== n && !nb[id]); });
+      links.forEach(function(l){ l.el.classList.toggle('hot', !!n && (l.a === n || l.b === n)); });
+      if(n){
+        var name = n.el.querySelector('.lbl > span > span:last-child');
+        biT.textContent = name ? name.textContent : '';
+        biD.textContent = n.el.querySelector('.desc').textContent;
+        biGo.href = n.el.href; biGo.hidden = false;
+      }
+    }
+    // pointer: drag moves a neuron; on touch the first tap selects, the second opens
+    var down = null;
+    order.forEach(function(id){
+      var n = nodes[id]; if(!n) return;
+      n.el.addEventListener('pointerdown', function(e){ down = { n:n, x:e.clientX, y:e.clientY, moved:false, type:e.pointerType }; n.el.setPointerCapture(e.pointerId); });
+      n.el.addEventListener('pointermove', function(e){
+        if(!down || down.n !== n) return;
+        if(Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.moved = true;
+        if(down.moved){ drag = n; var b = box.getBoundingClientRect(); n.x = e.clientX - b.left - W/2; n.y = e.clientY - b.top - H/2; n.tx = n.x; n.ty = n.y; n.vx = n.vy = 0; }
+      });
+      n.el.addEventListener('pointerup', function(){ setTimeout(function(){ drag = null; down = null; }, 0); });
+      n.el.addEventListener('click', function(e){
+        if(down && down.moved){ e.preventDefault(); return; }
+        if(down && down.type !== 'mouse' && sel !== n){ e.preventDefault(); select(n); }
+      });
+      n.el.addEventListener('pointerenter', function(){ if(hoverable && !drag) select(n); });
+      n.el.addEventListener('focus', function(){ select(n); });
+    });
+    new ResizeObserver(function(){ measure(); }).observe(box);
+    measure();
+    Object.keys(nodes).forEach(function(k){ var n = nodes[k]; n.x = (n.tx || 0) * 0.3; n.y = (n.ty || 0) * 0.3; });
+    requestAnimationFrame(loop);
+    return { measure: measure, select: select, refresh: function(){ measure(); if(sel) select(sel); }, first: function(){ select(nodes.ai); } };
+  })();
+
+  // re-measure neurons and refresh the info box after a language switch
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ brain.refresh(); });
+  });
+
   setLang(currentLang);
+  brain.refresh();
+  brain.first();
 
 </script>
 
