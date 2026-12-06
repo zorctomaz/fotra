@@ -610,7 +610,7 @@
       var portrait = H > W * 1.05;
       order.forEach(function(id, i){
         var n = nodes[id]; if(!n) return;
-        var a = Math.PI + i * 2 * Math.PI / order.length;
+        var a = -Math.PI/2 + i * 2 * Math.PI / order.length; // AI (first) always at the top
         var rx = portrait ? 0.78 : 0.66, ry = portrait ? 0.86 : 0.82;
         n.tx = Math.cos(a) * rx * (W/2 - n.w/2 - 6);
         n.ty = Math.sin(a) * ry * (H/2 - n.h/2 - 6);
