@@ -323,6 +323,10 @@
     nav.brain a.item.neuron .key{ font-size:.85em; }
     .neuron.core{ font-size:1.5rem; padding:.1rem .5rem; }
   }
+
+  /* Vse neprekinjene črte gredo od levega do desnega roba okvirja (border-image z zamikom navzven, obreže ga .screen) */
+  .titlebar{ border-image: linear-gradient(var(--cyan-dim),var(--cyan-dim)) 0 0 1 0 / 0 0 2px 0 / 0 100vw; }
+  .terminal, .statusbar, .brain-info{ border-image: linear-gradient(var(--cyan-dim),var(--cyan-dim)) 1 0 0 0 / 2px 0 0 0 / 0 100vw; }
 </style>
 </head>
 <body>
